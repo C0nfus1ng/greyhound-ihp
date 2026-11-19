@@ -23,7 +23,6 @@ apply_once() { # dir patch
 clone() { # url dir commit
   test -d "$2/.git" || git clone -q --filter=blob:none "$1" "$2"
   git -C "$2" checkout -q --detach "$3"
-  apply_once "$2" "$4"
 }
 
 if test "${1:-}" = "--install-deps"; then
@@ -43,30 +42,17 @@ if test "${1:-}" = "--install-deps"; then
   exit 0;
 fi
 
-log "Init Git"
-if ! git -C . rev-parse 2>/dev/null; then
-  git init --quiet && git add .
-fi
-
-mkdir -p "./src"
-
 log "Prefetch Nix flakes"
 bash -lc "nix develop --accept-flake-config --command true"
 
-log "Setup Greyhound v1"
-clone https://github.com/mole99/greyhound-ihp-v1 "./src/greyhound_v1" "3a31c932639cea8188fd75012f038e7c2a1efb8b" "../../patches/greyhound_v1.patch"
-git -C "./src/greyhound_v1" submodule update -q --init --recursive
+
+log "Init submodules"
+git submodule update -q --init --recursive
+
+log "Apply patches"
 apply_once "./src/greyhound_v1/ip/fabulous_fabric" "../../../../patches/greyhound_v1_makefile.patch"
 apply_once "./src/greyhound_v1/ip/fabulous_fabric/fabulous_tiles" "../../../../../patches/greyhound_v1_tiles.patch"
-
-log "Setup Greyhound v2 base"
-clone https://github.com/mole99/greyhound-ihp-v2 "./src/greyhound_v2_base" "3d4d6bee0b309814c74ddb3bbdd95a7f254ae3a8" "../../patches/greyhound_v2_base.patch"
-add_sub "./src/greyhound_v2_base/" "ee4b5c07704398efec045a90f653816b1a170bb8" "ip/riscv-dbg"
 apply_once "./src/greyhound_v2_base/ip/tile_library" "../../../../patches/greyhound_v2_tiles.patch"
-
-log "Setup Greyhound v2 coprocessor"
-clone https://github.com/mole99/greyhound-ihp-v2 "./src/greyhound_v2_coprocessor" "3d4d6bee0b309814c74ddb3bbdd95a7f254ae3a8" "../../patches/greyhound_v2_coprocessor.patch"
-add_sub "./src/greyhound_v2_coprocessor/" "ee4b5c07704398efec045a90f653816b1a170bb8" "ip/riscv-dbg"
 apply_once "./src/greyhound_v2_coprocessor/ip/tile_library" "../../../../patches/greyhound_v2_tiles.patch"
 
 log "Setup PDK"

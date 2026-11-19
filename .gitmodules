@@ -1,0 +1,12 @@
+[submodule "src/greyhound_v1"]
+	path = src/greyhound_v1
+	url = https://github.com/C0nfus1ng/greyhound-ihp.git
+	branch = greyhound_v1_dprr
+[submodule "src/greyhound_v2_base"]
+	path = src/greyhound_v2_base
+	url = https://github.com/C0nfus1ng/greyhound-ihp.git
+	branch = greyhound_v2_dprr_base
+[submodule "src/greyhound_v2_coprocessor"]
+	path = src/greyhound_v2_coprocessor
+	url = https://github.com/C0nfus1ng/greyhound-ihp.git
+	branch = greyhound_v2_dprr_coprocessor
