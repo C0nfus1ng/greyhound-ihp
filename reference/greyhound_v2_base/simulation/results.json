@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_hello_world",
+      "status": "PASS",
+      "sim_time_ns": 4677520.0,
+      "real_time_s": 396.02,
+      "ratio_ns_per_s": 11811.47,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_fpga_blinky",
+      "status": "PASS",
+      "sim_time_ns": 18086920.0,
+      "real_time_s": 669.8,
+      "ratio_ns_per_s": 27003.57,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    }
+  ],
+  "summary": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skip": 0,
+    "success": 2,
+    "timeout": 0,
+    "hungup": 0,
+    "killed": 0,
+    "not_found": 0,
+    "unknown": 0,
+    "sim_time_ns": 22764440.0,
+    "real_time_s": 1065.82,
+    "ratio_ns_per_s": 21358.62
+  }
+}

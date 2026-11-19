@@ -1,0 +1,29 @@
+{
+  "area": {
+    "logic": {
+      "inv": 11262,
+      "clk_gates": 81.648,
+      "sequential": 412050,
+      "combinational": 449779
+    },
+    "cts": {
+      "repair_buffer": 366151,
+      "clock_buffer": 30768.6,
+      "clock_inverter": 2892.15
+    }
+  },
+  "timing": {
+    "fast_corner": {
+      "hold_slack": 0.10804091260779294,
+      "setup_slack": 6.247980087927446
+    },
+    "typ_corner": {
+      "hold_slack": 0.2715412416223956,
+      "setup_slack": -0.9325731562053864
+    },
+    "slow_corner": {
+      "hold_slack": 0.4297256006001422,
+      "setup_slack": -13.203840172732944
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_hello_world",
+      "status": "PASS",
+      "sim_time_ns": 4673880.0,
+      "real_time_s": 391.88,
+      "ratio_ns_per_s": 11926.69,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots",
+      "status": "PASS",
+      "sim_time_ns": 3527340.0,
+      "real_time_s": 132.81,
+      "ratio_ns_per_s": 26558.94,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image",
+      "status": "PASS",
+      "sim_time_ns": 63447380.0,
+      "real_time_s": 100984.17,
+      "ratio_ns_per_s": 628.29,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    }
+  ],
+  "summary": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skip": 0,
+    "success": 3,
+    "timeout": 0,
+    "hungup": 0,
+    "killed": 0,
+    "not_found": 0,
+    "unknown": 0,
+    "sim_time_ns": 71648600.0,
+    "real_time_s": 101508.86,
+    "ratio_ns_per_s": 705.84
+  }
+}

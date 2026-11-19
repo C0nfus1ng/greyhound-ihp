@@ -1,0 +1,214 @@
+{
+  "spi_controller": {
+    "sg13g2_a21o_1": {
+      "count": 26,
+      "area_per": "12.7008"
+    },
+    "sg13g2_a21oi_1": {
+      "count": 166,
+      "area_per": "9.072"
+    },
+    "sg13g2_a221oi_1": {
+      "count": 27,
+      "area_per": "14.5152"
+    },
+    "sg13g2_a22oi_1": {
+      "count": 51,
+      "area_per": "10.8486"
+    },
+    "sg13g2_and2_1": {
+      "count": 35,
+      "area_per": "9.072"
+    },
+    "sg13g2_and3_1": {
+      "count": 11,
+      "area_per": "12.7008"
+    },
+    "sg13g2_and4_1": {
+      "count": 4,
+      "area_per": "14.5152"
+    },
+    "sg13g2_dfrbpq_1": {
+      "count": 216,
+      "area_per": "48.9888"
+    },
+    "sg13g2_inv_1": {
+      "count": 61,
+      "area_per": "5.4432"
+    },
+    "sg13g2_mux2_1": {
+      "count": 59,
+      "area_per": "18.144"
+    },
+    "sg13g2_nand2_1": {
+      "count": 130,
+      "area_per": "7.2576"
+    },
+    "sg13g2_nand2b_1": {
+      "count": 31,
+      "area_per": "9.072"
+    },
+    "sg13g2_nand3_1": {
+      "count": 43,
+      "area_per": "9.072"
+    },
+    "sg13g2_nand3b_1": {
+      "count": 6,
+      "area_per": "12.7008"
+    },
+    "sg13g2_nand4_1": {
+      "count": 8,
+      "area_per": "10.8864"
+    },
+    "sg13g2_nor2_1": {
+      "count": 140,
+      "area_per": "7.2576"
+    },
+    "sg13g2_nor2b_1": {
+      "count": 55,
+      "area_per": "9.072"
+    },
+    "sg13g2_nor3_1": {
+      "count": 35,
+      "area_per": "9.072"
+    },
+    "sg13g2_nor4_1": {
+      "count": 17,
+      "area_per": "10.8864"
+    },
+    "sg13g2_o21ai_1": {
+      "count": 198,
+      "area_per": "9.072"
+    },
+    "sg13g2_or2_1": {
+      "count": 16,
+      "area_per": "9.072"
+    },
+    "sg13g2_or3_1": {
+      "count": 6,
+      "area_per": "12.7008"
+    },
+    "sg13g2_or4_1": {
+      "count": 5,
+      "area_per": "14.5152"
+    },
+    "sg13g2_xnor2_1": {
+      "count": 18,
+      "area_per": "14.5152"
+    },
+    "sg13g2_xor2_1": {
+      "count": 18,
+      "area_per": "14.5152"
+    }
+  },
+  "soc": {
+    "sg13g2_a21o_1": {
+      "count": 691,
+      "area_per": "12.7008"
+    },
+    "sg13g2_a21oi_1": {
+      "count": 3921,
+      "area_per": "9.072"
+    },
+    "sg13g2_a221oi_1": {
+      "count": 1270,
+      "area_per": "14.5152"
+    },
+    "sg13g2_a22oi_1": {
+      "count": 2873,
+      "area_per": "10.8486"
+    },
+    "sg13g2_and2_1": {
+      "count": 1316,
+      "area_per": "9.072"
+    },
+    "sg13g2_and3_1": {
+      "count": 196,
+      "area_per": "12.7008"
+    },
+    "sg13g2_and4_1": {
+      "count": 181,
+      "area_per": "14.5152"
+    },
+    "sg13g2_dfrbpq_1": {
+      "count": 8411,
+      "area_per": "48.9888"
+    },
+    "sg13g2_inv_1": {
+      "count": 2068,
+      "area_per": "5.4432"
+    },
+    "sg13g2_lgcp_1": {
+      "count": 3,
+      "area_per": "27.216"
+    },
+    "sg13g2_mux2_1": {
+      "count": 6001,
+      "area_per": "18.144"
+    },
+    "sg13g2_mux4_1": {
+      "count": 370,
+      "area_per": "38.1024"
+    },
+    "sg13g2_nand2_1": {
+      "count": 4351,
+      "area_per": "7.2576"
+    },
+    "sg13g2_nand2b_1": {
+      "count": 972,
+      "area_per": "9.072"
+    },
+    "sg13g2_nand3_1": {
+      "count": 985,
+      "area_per": "9.072"
+    },
+    "sg13g2_nand3b_1": {
+      "count": 106,
+      "area_per": "12.7008"
+    },
+    "sg13g2_nand4_1": {
+      "count": 440,
+      "area_per": "10.8864"
+    },
+    "sg13g2_nor2_1": {
+      "count": 3794,
+      "area_per": "7.2576"
+    },
+    "sg13g2_nor2b_1": {
+      "count": 885,
+      "area_per": "9.072"
+    },
+    "sg13g2_nor3_1": {
+      "count": 917,
+      "area_per": "9.072"
+    },
+    "sg13g2_nor4_1": {
+      "count": 471,
+      "area_per": "10.8864"
+    },
+    "sg13g2_o21ai_1": {
+      "count": 4231,
+      "area_per": "9.072"
+    },
+    "sg13g2_or2_1": {
+      "count": 384,
+      "area_per": "9.072"
+    },
+    "sg13g2_or3_1": {
+      "count": 162,
+      "area_per": "12.7008"
+    },
+    "sg13g2_or4_1": {
+      "count": 75,
+      "area_per": "14.5152"
+    },
+    "sg13g2_xnor2_1": {
+      "count": 1383,
+      "area_per": "14.5152"
+    },
+    "sg13g2_xor2_1": {
+      "count": 783,
+      "area_per": "14.5152"
+    }
+  }
+}

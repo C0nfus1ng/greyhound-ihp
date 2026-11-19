@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "test": "greyhound_ihp_top_tb.test_fpga_blinky",
+      "status": "PASS",
+      "sim_time_ns": 14839680.0,
+      "real_time_s": 363.4,
+      "ratio_ns_per_s": 40835.51,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "greyhound_ihp_top_tb.test_partial_2slots",
+      "status": "PASS",
+      "sim_time_ns": 5868160.0,
+      "real_time_s": 183.05,
+      "ratio_ns_per_s": 32057.72,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "greyhound_ihp_top_tb.test_partial",
+      "status": "PASS",
+      "sim_time_ns": 18108620.0,
+      "real_time_s": 3548.06,
+      "ratio_ns_per_s": 5103.81,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    }
+  ],
+  "summary": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "skip": 0,
+    "success": 3,
+    "timeout": 0,
+    "hungup": 0,
+    "killed": 0,
+    "not_found": 0,
+    "unknown": 0,
+    "sim_time_ns": 38816460.0,
+    "real_time_s": 4094.51,
+    "ratio_ns_per_s": 9480.12
+  }
+}
