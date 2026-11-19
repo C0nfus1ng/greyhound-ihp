@@ -27,16 +27,17 @@ GREYHOUND_V2_BASE_ORIGINAL_BITSTREAM="trigger_slot0 trigger_slot1"
 GREYHOUND_V2_BASE_TESTBENCH="FMD_QNC_greyhound_ihp_tb"
 GREYHOUND_V2_BASE_TESTS="hello_world fpga_blinky"
 
-GREYHOUND_V2_COPROCESSOR_FIRMWARE="bsp flash_image"
+GREYHOUND_V2_COPROCESSOR_FIRMWARE="bsp flash_image partial partial_jtag partial_2slots"
+
 GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM="all_zeros"
 GREYHOUND_V2_COPROCESSOR_BITSTREAM="custom_instr custom_instr_2slot standalone"
 GREYHOUND_V2_COPROCESSOR_TESTBENCH="FMD_QNC_greyhound_ihp_partial_tb"
 GREYHOUND_V2_COPROCESSOR_BASE_TESTS="hello_world"
-GREYHOUND_V2_COPROCESSOR_TESTS="trigger_slots"
+GREYHOUND_V2_COPROCESSOR_TESTS="partial_extension_cpu partial_extension_jtag partial_2slots_jtag trigger_slots"
 GREYHOUND_V2_COPROCESSOR_FULL_TESTS="flash_image"
 
 
-TRACKET_FILES=$(git ls-files | sed 's/.*/"&"/' | tr '\n' ' ')
+TRACKET_FILES=$(git ls-files | grep -vE '^(src/|results/)' | sed 's/.*/"&"/' | tr '\n' ' ')
 GREYHOUND_V1_TESTS_PARSE=${GREYHOUND_V1_TESTS// /,}
 GREYHOUND_V1_FULL_TESTS_PARSE=${GREYHOUND_V1_FULL_TESTS// /,}
 GREYHOUND_V2_BASE_TESTS_PARSE=${GREYHOUND_V2_BASE_TESTS// /,}

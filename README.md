@@ -1,10 +1,11 @@
 # Greyhound DPRR Artifacts
 
-Artifact for the paper *Enabling Dynamic Partial Reconfiguration and Relocation in FABulous eFPGAs* (anonymous submission).
+Artifact for the thesis *FABulous Reconfiguration: Dynamic
+Partial Reconfiguration of an eFPGA*.
 
-It contains the source code (patches for the SoC repositories [Greyhound v1](https://github.com/mole99/greyhound-ihp-v1) and [Greyhound v2](https://github.com/mole99/greyhound-ihp-v2)). A setup script to apply those patches, setup the toolchain and run the experiments of the paper. It uses a Nix environment fossi cache as in [LibreLane](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_linux.html) to freeze package versions. The scripts target Ubuntu based systems as simulation was done on Ubuntu 26.04 LTS. 
+It contains the patched source code. A setup script to apply some remaining patches, setup the toolchain and run the experiments of the thesis. It uses a Nix environment fossi cache as in [LibreLane](https://librelane.readthedocs.io/en/latest/installation/nix_installation/installation_linux.html) to freeze package versions. The scripts target Ubuntu based systems as simulation was done on Ubuntu 26.04 LTS. 
 
-The hardware measurements (Greyhound v1's IOs measured with an PicoScope 2205MSO in multiple passes) can be repeated with the patched sources, and the bringup Repository [Greyhound IHP Bringup](https://github.com/mole99/greyhound-ihp-bringup).
+The hardware measurements (Greyhound v1's IOs measured with an PicoScope 2205MSO in multiple passes) can be repeated with the patched sources in `src/greyhound_v1`, and the bringup Repository [Greyhound IHP Bringup](https://github.com/mole99/greyhound-ihp-bringup).
 
 
 ## Contents
@@ -25,15 +26,16 @@ nix/                                Folder containing Nix flake package configur
   fasm.nix                          FASM python parser
   pylibfst.nix                      GTKWave .fst python library
 patches/                            Folder containing source code patches
+  greyhound_v1_makefile.patch       Update Makefile with a set seed
   greyhound_v1_tiles.patch          eFPGA tile patches for rebuilding
-  greyhound_v1.patch                DPRR enabling source code patch including test benches
-  greyhound_v2_base.patch           JTAG baseline patch including test benches
-  greyhound_v2_coprocessor.patch    DPRR enabling source code patch including test benches
-  greyhound_v2_tiles.patch          eFPGA tile patches for rebuilding
 reference/                          Reference files for verification
+  
+  TODO Add TABLES
+
   table3.tex                        Paper LaTeX Table 3
   table4.tex                        Paper LaTeX Table 4
   text_values.tex                   Paper values as used in the paper text
+
   greyhound_v1/                     Greyhound v1 result/verification files
     bitstreams/                     Pre compiled known good bitstreams
     partitioning/                   Partitioning layout used in the tests, view with scripts/show_partitioning.sh
@@ -56,6 +58,7 @@ scripts/                            Scripts for setup/simulation/synthesis comma
   verify_results.py                 Verify results against reference
 ```
 
+TODO redo to fit now
 ## Paper-to-artifact map
 | Paper item | Bundled data | Produced by |
 |---|---|---|

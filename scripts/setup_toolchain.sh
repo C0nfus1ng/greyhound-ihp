@@ -52,8 +52,6 @@ git submodule update -q --init --recursive
 log "Apply patches"
 apply_once "./src/greyhound_v1/ip/fabulous_fabric" "../../../../patches/greyhound_v1_makefile.patch"
 apply_once "./src/greyhound_v1/ip/fabulous_fabric/fabulous_tiles" "../../../../../patches/greyhound_v1_tiles.patch"
-apply_once "./src/greyhound_v2_base/ip/tile_library" "../../../../patches/greyhound_v2_tiles.patch"
-apply_once "./src/greyhound_v2_coprocessor/ip/tile_library" "../../../../patches/greyhound_v2_tiles.patch"
 
 log "Setup PDK"
 nix develop --accept-flake-config --command bash -c "pushd src/greyhound_v2_base; make clone-pdk; popd;
