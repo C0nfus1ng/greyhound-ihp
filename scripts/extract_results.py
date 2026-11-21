@@ -54,7 +54,7 @@ def extract_result(result_paths: list[str]):
     else:
         results = {"file_not_found": str(path)}
 
-    dump_json(results, result_path, f"simulation/results.json")
+    dump_json(results, result_path, f"simulation/results_GL.json" if "GL" in result_path else f"simulation/results.json")
 
 
 def extract_bitstream(bitstream_paths: list[str]):

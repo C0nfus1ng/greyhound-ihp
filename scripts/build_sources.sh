@@ -2,8 +2,8 @@
 # Build the sources (Greyhound simulation/synthesis, Firmware/Fabric Bitstreams) for testcase evaluation.
 #
 #   bash scripts/build_sources.sh                     # Default create supporting resources (Firmware/Fabric Bitstreams,compiled simulation sources)
-#   bash scripts/build_sources.sh --sim               # Run simulation to update and reverify general results ~1h, > 8GB RAM
-#   bash scripts/build_sources.sh --sim-full          # Run simulation to update and reverify all result (includes software substitution) results ~2d, > 8GB RAM
+#   bash scripts/build_sources.sh --sim               # Run simulation to update and reverify general results (RTL only) ~1h, > 8GB RAM
+#   bash scripts/build_sources.sh --sim-full          # Run simulation to update and reverify all result (includes software substitution and running GL sims) results ~2d, > 8GB RAM
 #   bash scripts/build_sources.sh --synth             # Run synthesis to update and reverify results ~2h
 #   bash scripts/build_sources.sh --verify            # Verify results against build sources (Only if sources were created, otherwise only check hash for integrity)
 #   bash scripts/build_sources.sh --verify-only       # Verify results integrity against hash
@@ -28,14 +28,13 @@ GREYHOUND_V2_BASE_TESTBENCH="FMD_QNC_greyhound_ihp_tb"
 GREYHOUND_V2_BASE_TESTS="hello_world fpga_blinky"
 
 GREYHOUND_V2_COPROCESSOR_FIRMWARE="bsp flash_image partial partial_jtag partial_2slots"
-
 GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM="all_zeros"
 GREYHOUND_V2_COPROCESSOR_BITSTREAM="custom_instr custom_instr_2slot standalone"
 GREYHOUND_V2_COPROCESSOR_TESTBENCH="FMD_QNC_greyhound_ihp_partial_tb"
 GREYHOUND_V2_COPROCESSOR_BASE_TESTS="hello_world"
-GREYHOUND_V2_COPROCESSOR_TESTS="partial_extension_cpu partial_extension_jtag partial_2slots_jtag trigger_slots"
-GREYHOUND_V2_COPROCESSOR_FULL_TESTS="flash_image"
-
+GREYHOUND_V2_COPROCESSOR_TESTS="partial_extension_jtag partial_2slots_jtag trigger_slots"
+GREYHOUND_V2_COPROCESSOR_FULL_TESTS="partial_extension_cpu flash_image"
+GREYHOUND_V2_COPROCESSOR_GL_TESTS="partial_extension_jtag trigger_slots"
 
 TRACKET_FILES=$(git ls-files | grep -vE '^(src/|results/)' | sed 's/.*/"&"/' | tr '\n' ' ')
 GREYHOUND_V1_TESTS_PARSE=${GREYHOUND_V1_TESTS// /,}
@@ -44,6 +43,7 @@ GREYHOUND_V2_BASE_TESTS_PARSE=${GREYHOUND_V2_BASE_TESTS// /,}
 GREYHOUND_V2_COPROCESSOR_BASE_TESTS_PARSE=${GREYHOUND_V2_COPROCESSOR_BASE_TESTS// /,}
 GREYHOUND_V2_COPROCESSOR_TESTS_PARSE=${GREYHOUND_V2_COPROCESSOR_TESTS// /,}
 GREYHOUND_V2_COPROCESSOR_FULL_TESTS_PARSE=${GREYHOUND_V2_COPROCESSOR_FULL_TESTS// /,}
+GREYHOUND_V2_COPROCESSOR_GL_TESTS_PARSE=${GREYHOUND_V2_COPROCESSOR_GL_TESTS// /,}
 
 extract_results() {
   local src_dir=( "src/greyhound_v1" "src/greyhound_v2_base" "src/greyhound_v2_coprocessor" )
@@ -52,10 +52,16 @@ extract_results() {
   for i in "${!src_dir[@]}"; do
     local latest_result;
     if [[ -d "${src_dir[i]}/tb/sim_build" ]]; then
-      latest_result=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d -name 'results_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
+      latest_result=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d -name 'results_*' ! -name 'results_GL_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
       if [[ -f "$latest_result/results.log" ]]; then
         mkdir -p "${dest_dir[i]}/simulation"
         nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --log $latest_result/results.log";
+      fi
+
+      latest_result_gl=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d 'results_GL_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
+      if [[ -f "$latest_result_gl/results.log" ]]; then
+        mkdir -p "${dest_dir[i]}/simulation"
+        nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --log $latest_result_gl/results.log";
       fi
     fi
 
@@ -152,8 +158,9 @@ extract_results() {
 
       local trigger_slots_partitions="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static";
       local custom_instr_partitions="Slot1-DirectOut Slot1-Graycode Slot2-LeftShift Slot2-RightShift Slot3-Crossover Slot3-StraightThrough Static-Full Static-Static";
-      local custom_instr_2slot_partitions="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static";
+      local custom_instr_2slot_partitions="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static Static-Full";
       local flash_image_file="${src_dir[i]}/ip/fabric/user_designs/partial/flash_image.hex";
+      local gl_verilog_file="${src_dir[i]}/final/nl/FMD_QNC_greyhound_ihp.nl.v";
       local bitstream_file_paths=""
 
       for partition in $trigger_slots_partitions; do
@@ -197,6 +204,11 @@ extract_results() {
       fi
 
       mkdir -p "${dest_dir[i]}/synthesis";
+
+      if [[ -f "$gl_verilog_file"]]; then
+        cp "$gl_verilog_file" "${dest_dir[i]}/synthesis/FMD_QNC_greyhound_ihp.nl.v";
+      fi
+
       if [[ -d "${src_dir[i]}/tb/sim_build" ]]; then
         local flash_image_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/flash_image/sim_waves.fst";
         local standalone_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/trigger_slots/sim_waves.fst";
@@ -273,7 +285,7 @@ copy_input () {
 
     elif [[ "${src_dir[i]}" == *"greyhound_v2_coprocessor"* ]]; then
       local custom_instr_partition="Slot1-DirectOut Slot1-Graycode Slot2-LeftShift Slot2-RightShift Slot3-Crossover Slot3-StraightThrough Static-Full Static-Static"
-      local custom_instr_2slots_partiton="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static"
+      local custom_instr_2slots_partiton="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static Static-Full"
       local trigger_slots_partitions="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static"
 
       for partition in $custom_instr_partition; do
@@ -295,6 +307,9 @@ copy_input () {
       cp "${src_dir[i]}/bitstreams/standalone/board/bitstreams/Static-Full.bit" "${dest_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams/Static-Full.bit";
       mkdir -p "${dest_dir[i]}/ip/fabric/user_designs/partial";
       cp "${src_dir[i]}/bitstreams/flash_image/board/flash_image.hex" "${dest_dir[i]}/ip/fabric/user_designs/partial/flash_image.hex";
+
+      mkdir -p "${dest_dir[i]}/final/nl";
+      cp "${src_dir[i]}/synthesis/FMD_QNC_greyhound_ihp.nl.v" "${dest_dir[i]}/final/nl/FMD_QNC_greyhound_ihp.nl.v";
     fi
   done;
 }
@@ -318,6 +333,7 @@ elif test "${1:-}" = "--sim-full"; then
                                                         popd;
                                                         pushd src/greyhound_v2_coprocessor/tb;
                                                         make -e ALL_TESTS=\"$GREYHOUND_V2_BASE_TESTBENCH=$GREYHOUND_V2_COPROCESSOR_BASE_TESTS_PARSE $GREYHOUND_V2_COPROCESSOR_TESTBENCH=$GREYHOUND_V2_COPROCESSOR_TESTS_PARSE,$GREYHOUND_V2_COPROCESSOR_FULL_TESTS_PARSE\" test-all;
+                                                        ( export GL=1 && make -e ALL_TESTS=\"$GREYHOUND_V2_COPROCESSOR_TESTBENCH=$GREYHOUND_V2_COPROCESSOR_GL_TESTS_PARSE\" test-all; );
                                                         popd";
 elif test "${1:-}" = "--synth"; then
   nix develop --accept-flake-config --command bash -c  "pushd src/greyhound_v2_base;
