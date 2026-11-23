@@ -103,20 +103,25 @@ def extract_bitstream(bitstream_paths: list[str]):
         i_byte += 3
         payload_start = i_byte
         while_break = False
+        cols = set()
         while 0x00100000 != seek_word:
             if len(data) < (i_byte+4):
                 while_break = True
                 break
 
             seek_word = int.from_bytes(data[i_byte:i_byte+4], "big")
-            i_byte += 76
+            if 0x00100000 != seek_word:
+                cols.add(seek_word&0xF800_0000)
+                i_byte += 76
 
         if while_break:
             extracted_bitstreams.append({"unknown_file_format": str(path)})
             continue
 
-        frames = int((i_byte-76-payload_start)/(19*4)) # Only Greyhound v2
-        extracted_bitstreams.append({"name": bitstream_path, "column_headers": column_headers, "frames": frames, "size": len(data)})
+        frames = int((i_byte-payload_start)/(19*4)) # Only Greyhound v2
+        print(f"Len cols: {len(cols)}. Cols {cols}")
+        full_size = int(4+payload_start+len(cols)*20*19*4)
+        extracted_bitstreams.append({"name": bitstream_path, "column_headers": column_headers, "frames": frames, "size": len(data), "full_size": full_size})
 
     dump_json(extracted_bitstreams, bitstream_paths[0], f"simulation/bitstream_info.json")
 

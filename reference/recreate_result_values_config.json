@@ -1,5 +1,12 @@
 {
   "json_files": {
+    "jtag_cpu": "jtag_cpu.json",
+    "fpga_all_zeros": "fpga_all_zeros.json",
+    "fpga_all_ones": "fpga_all_ones.json",
+    "jtag_upload": "jtag_upload.json",
+    "partial_extension_cpu": "partial_extension_cpu.json",
+    "partial_extension_jtag": "partial_extension_jtag.json",
+    "partial_2slots_jtag": "partial_2slots_jtag.json",
     "trigger_slots": "trigger_slots.json",
     "flash_image": "flash_image.json",
     "bitstream_info": "bitstream_info.json"

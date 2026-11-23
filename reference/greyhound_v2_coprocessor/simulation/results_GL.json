@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag",
+      "status": "PASS",
+      "sim_time_ns": 19752700.0,
+      "real_time_s": 5457.3,
+      "ratio_ns_per_s": 3619.5,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots",
+      "status": "PASS",
+      "sim_time_ns": 3527340.0,
+      "real_time_s": 429.75,
+      "ratio_ns_per_s": 8207.91,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    }
+  ],
+  "summary": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skip": 0,
+    "success": 2,
+    "timeout": 0,
+    "hungup": 0,
+    "killed": 0,
+    "not_found": 0,
+    "unknown": 0,
+    "sim_time_ns": 23280040.0,
+    "real_time_s": 5887.05,
+    "ratio_ns_per_s": 3954.45
+  }
+}

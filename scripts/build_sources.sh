@@ -27,11 +27,11 @@ GREYHOUND_V2_BASE_ORIGINAL_BITSTREAM="trigger_slot0 trigger_slot1"
 GREYHOUND_V2_BASE_TESTBENCH="FMD_QNC_greyhound_ihp_tb"
 GREYHOUND_V2_BASE_TESTS="hello_world fpga_blinky"
 
-GREYHOUND_V2_COPROCESSOR_FIRMWARE="bsp flash_image partial partial_jtag partial_2slots"
-GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM="all_zeros"
+GREYHOUND_V2_COPROCESSOR_FIRMWARE="bsp flash_image partial partial_jtag partial_2slots write_fpga"
+GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM="all_zeros all_ones counter passthrough sram peripheral peripheral_sram custom_instruction custom_instruction_and_peripheral trigger_irq trigger_slot0 trigger_slot1 serv fazyrv"
 GREYHOUND_V2_COPROCESSOR_BITSTREAM="custom_instr custom_instr_2slot standalone"
 GREYHOUND_V2_COPROCESSOR_TESTBENCH="FMD_QNC_greyhound_ihp_partial_tb"
-GREYHOUND_V2_COPROCESSOR_BASE_TESTS="hello_world"
+GREYHOUND_V2_COPROCESSOR_BASE_TESTS="hello_world fpga_all_zeros fpga_all_ones jtag_cpu jtag_upload"
 GREYHOUND_V2_COPROCESSOR_TESTS="partial_extension_jtag partial_2slots_jtag trigger_slots"
 GREYHOUND_V2_COPROCESSOR_FULL_TESTS="partial_extension_cpu flash_image"
 GREYHOUND_V2_COPROCESSOR_GL_TESTS="partial_extension_jtag trigger_slots"
@@ -51,6 +51,7 @@ extract_results() {
 
   for i in "${!src_dir[@]}"; do
     local latest_result;
+    local latest_result_gl;
     if [[ -d "${src_dir[i]}/tb/sim_build" ]]; then
       latest_result=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d -name 'results_*' ! -name 'results_GL_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
       if [[ -f "$latest_result/results.log" ]]; then
@@ -58,7 +59,7 @@ extract_results() {
         nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --log $latest_result/results.log";
       fi
 
-      latest_result_gl=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d 'results_GL_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
+      latest_result_gl=$(find "${src_dir[i]}/tb/sim_build" -maxdepth 1 -type d -name 'results_GL_*' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-);
       if [[ -f "$latest_result_gl/results.log" ]]; then
         mkdir -p "${dest_dir[i]}/simulation"
         nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --log $latest_result_gl/results.log";
@@ -95,7 +96,7 @@ extract_results() {
     local original_bitstream_var="${soc_name^^}_ORIGINAL_BITSTREAM";
     if [[ -v "$original_bitstream_var" ]]; then
       for dir in ${!original_bitstream_var}; do
-        local original_bitstream=${src_dir[i]}/ip/fabric/user_designs/${dir}/${dir}.hex;
+        local original_bitstream="${src_dir[i]}/ip/fabric/user_designs/${dir}/${dir}.hex";
 
         if [[ "$original_bitstream_var" == *"GREYHOUND_V1"* ]]; then
           original_bitstream=${src_dir[i]}/ip/fabulous_fabric/fabric_ihp/user_designs/${dir}/${dir}.hex;
@@ -114,7 +115,7 @@ extract_results() {
       local custom_instr_2slots_standalone_partiton="Interleave Reverse Static-full Static"
 
       for partition in $custom_instr_partition; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr/board/bitstreams/${partition}.bit;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr/board/bitstreams/${partition}.bit";
 
         if [[ -f "$partition_file" ]]; then
           mkdir -p "${dest_dir[i]}/bitstreams/custom_instr/board/bitstreams";
@@ -123,7 +124,7 @@ extract_results() {
       done
 
       for partition in $custom_instr_2slots_partiton; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slots/board/bitstreams/${partition}.bit;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slots/board/bitstreams/${partition}.bit";
 
         if [[ -f "$partition_file" ]]; then
           mkdir -p "${dest_dir[i]}/bitstreams/custom_instr_2slots/board/bitstreams";
@@ -132,7 +133,7 @@ extract_results() {
       done
 
       for partition in $custom_instr_2slots_standalone_partiton; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slots/board_static_counter/bitstreams/${partition}.bit;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slots/board_static_counter/bitstreams/${partition}.bit";
 
         if [[ -f "$partition_file" ]]; then
           mkdir -p "${dest_dir[i]}/bitstreams/custom_instr_2slots/board_static_counter/bitstreams";
@@ -161,10 +162,15 @@ extract_results() {
       local custom_instr_2slot_partitions="Slot1_2-Combine Slot1_2-Function Slot1_2-Interleave Static-Static Static-Full";
       local flash_image_file="${src_dir[i]}/ip/fabric/user_designs/partial/flash_image.hex";
       local gl_verilog_file="${src_dir[i]}/final/nl/FMD_QNC_greyhound_ihp.nl.v";
-      local bitstream_file_paths=""
+      local bitstream_file_paths="";
+      
+      for orig_bit in $GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM; do
+        local orig_bit_file="${src_dir[i]}/ip/fabric/user_designs/${orig_bit}/${orig_bit}-dedup.hex";
+        bitstream_file_paths+=" \"$orig_bit_file\"";
+      done
 
       for partition in $trigger_slots_partitions; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/${partition}.hex;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/${partition}.hex";
         bitstream_file_paths+=" \"$partition_file\""
 
         if [[ -f "$partition_file" ]]; then
@@ -172,14 +178,14 @@ extract_results() {
           cp "$partition_file" "${dest_dir[i]}/bitstreams/standalone/board/bitstreams/${partition}.hex";
         fi
 
-        local partition_static_full=${src_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams/Static-Full.bit;
+        local partition_static_full="${src_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams/Static-Full.bit";
         if [[ -f "$partition_file" ]]; then
           cp "$partition_file" "${dest_dir[i]}/bitstreams/standalone/board/bitstreams/Static-Full.bit";
         fi
       done
 
       for partition in $custom_instr_partitions; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/${partition}.bit;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/${partition}.bit";
         bitstream_file_paths+=" \"$partition_file\""
 
         if [[ -f "$partition_file" ]]; then
@@ -189,7 +195,7 @@ extract_results() {
       done
 
       for partition in $custom_instr_2slot_partitions; do
-        local partition_file=${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/${partition}.bit;
+        local partition_file="${src_dir[i]}/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/${partition}.bit";
         bitstream_file_paths+=" \"$partition_file\""
 
         if [[ -f "$partition_file" ]]; then
@@ -205,22 +211,43 @@ extract_results() {
 
       mkdir -p "${dest_dir[i]}/synthesis";
 
-      if [[ -f "$gl_verilog_file"]]; then
+      if [[ -f "$gl_verilog_file" ]]; then
         cp "$gl_verilog_file" "${dest_dir[i]}/synthesis/FMD_QNC_greyhound_ihp.nl.v";
       fi
 
       if [[ -d "${src_dir[i]}/tb/sim_build" ]]; then
         local flash_image_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/flash_image/sim_waves.fst";
         local standalone_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/trigger_slots/sim_waves.fst";
+        local partial_extension_cpu_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/partial_extension_cpu/sim_waves.fst";
+        local partial_extension_jtag_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/partial_extension_jtag/sim_waves.fst";
+        local partial_2slots_jtag_fst="${latest_result}/FMD_QNC_greyhound_ihp_partial_tb/partial_2slots_jtag/sim_waves.fst";
+        local fpga_all_ones_fst="${latest_result}/FMD_QNC_greyhound_ihp_tb/fpga_all_ones/sim_waves.fst";
+        local fpga_all_zeros_fst="${latest_result}/FMD_QNC_greyhound_ihp_tb/fpga_all_zeros/sim_waves.fst";
+        local jtag_cpu_fst="${latest_result}/FMD_QNC_greyhound_ihp_tb/jtag_cpu/sim_waves.fst";
+        local jtag_upload_fst="${latest_result}/FMD_QNC_greyhound_ihp_tb/jtag_upload/sim_waves.fst";
         if [[ -d "${src_dir[$i]}/runs" ]]; then
           local librelane_synth="${latest_synth}/06-yosys-synthesis";
           nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --fst $flash_image_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o\" \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.i_greyhound_soc.instr_addr_o [31:0]\";
                                                                 python3 scripts/extract_results.py --fst $standalone_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o\";
+                                                                python3 scripts/extract_results.py --fst $partial_extension_cpu_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $partial_extension_jtag_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $partial_2slots_jtag_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $fpga_all_ones_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $fpga_all_zeros_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $jtag_cpu_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $jtag_upload_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
                                                                 python3 scripts/extract_results.py --synth $librelane_synth/reports/stat.json $librelane_synth/FMD_QNC_greyhound_ihp.nl.v.json ${latest_synth}/final/metrics.json;
                                                                 python3 scripts/extract_results.py --bit $bitstream_file_paths";
         else
           nix develop --accept-flake-config --command bash -c  "python3 scripts/extract_results.py --fst $flash_image_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o\" \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.i_greyhound_soc.instr_addr_o [31:0]\";
                                                                 python3 scripts/extract_results.py --fst $standalone_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o\";
+                                                                python3 scripts/extract_results.py --fst $partial_extension_cpu_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $partial_extension_jtag_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $partial_2slots_jtag_fst \"FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $fpga_all_ones_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $fpga_all_zeros_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $jtag_cpu_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
+                                                                python3 scripts/extract_results.py --fst $jtag_upload_fst \"FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy\";
                                                                 python3 scripts/extract_results.py --bit $bitstream_file_paths";
         fi
       elif [[ -d "${src_dir[$i]}/runs" ]]; then
@@ -382,6 +409,7 @@ elif test "${1:-}" = "--rebuild"; then
                                                           make convert-slang;
                                                           for dir in $GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM; do
                                                             ( cd \"ip/fabric/user_designs/\$dir\" && make )
+                                                            ( cd \"ip/fabric/user_designs\" && python3 bit_deduplicate.py \"\${dir}/\${dir}.hex\" \"\${dir}/\${dir}-dedup.hex\" )
                                                           done;
                                                           for dir in $GREYHOUND_V2_COPROCESSOR_BITSTREAM; do
                                                             ( cd \"ip/fabric/user_designs/partial/\$dir\" && make show-config > show_config.log && make )
@@ -407,6 +435,9 @@ else
                                                           make convert-slang;
                                                           for dir in $GREYHOUND_V2_COPROCESSOR_BITSTREAM; do
                                                             ( cd \"ip/fabric/user_designs/partial/\$dir\" && make show-config > show_config.log )
+                                                          done;
+                                                          for dir in $GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM; do 
+                                                            ( cd \"ip/fabric/user_designs\" && python3 bit_deduplicate.py \"\${dir}/\${dir}.hex\" \"\${dir}/\${dir}-dedup.hex\" )
                                                           done;
                                                           cd ip/fabric/user_designs/partial/standalone;
                                                           make standalone_board;
