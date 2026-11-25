@@ -119,7 +119,6 @@ def extract_bitstream(bitstream_paths: list[str]):
             continue
 
         frames = int((i_byte-payload_start)/(19*4)) # Only Greyhound v2
-        print(f"Len cols: {len(cols)}. Cols {cols}")
         full_size = int(4+payload_start+len(cols)*20*19*4)
         extracted_bitstreams.append({"name": bitstream_path, "column_headers": column_headers, "frames": frames, "size": len(data), "full_size": full_size})
 

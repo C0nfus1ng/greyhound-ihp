@@ -31,48 +31,5 @@
     "interleave-slot1",
     "function-slot2",
     "all-zeros"
-  ],
-  "table3": {
-    "rows" : [
-      [
-      ["Static-Full"],
-      ["Crossover"],
-      ["Straight Through"],
-      ["Direct Out"],
-      ["Graycode"],
-      ["Left Shift"],
-      ["Right Shift"]
-      ],
-      [
-      ["Static"],
-      ["Combine"],
-      ["Function"],
-      ["Interleave"]
-      ],
-      [
-      ["Static Standalone"],
-      ["Combine"],
-      ["Function"],
-      ["Interleave"]
-      ]
-    ],
-    "waveform_names": {
-      "busy": "FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o"
-    }
-  },
-  "table4": {
-    "rows" : [
-      [
-      ["Left Shift"],
-      ["Right Shift"],
-      ["Combine"],
-      ["Function"],
-      ["Interleave"]
-      ]
-    ],
-    "waveform_names": {
-      "busy": "FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o",
-      "instr_addr": "FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.i_greyhound_soc.instr_addr_o [31:0]"
-    }
-  }
+  ]
 }
