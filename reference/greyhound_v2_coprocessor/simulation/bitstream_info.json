@@ -1,98 +1,219 @@
 [
   {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/all_zeros/all_zeros-dedup.hex",
+    "column_headers": 0,
+    "frames": 15,
+    "size": 1164,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/all_ones/all_ones-dedup.hex",
+    "column_headers": 0,
+    "frames": 20,
+    "size": 1544,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/counter/counter-dedup.hex",
+    "column_headers": 0,
+    "frames": 36,
+    "size": 2760,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/passthrough/passthrough-dedup.hex",
+    "column_headers": 0,
+    "frames": 17,
+    "size": 1316,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/sram/sram-dedup.hex",
+    "column_headers": 0,
+    "frames": 165,
+    "size": 12564,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/peripheral/peripheral-dedup.hex",
+    "column_headers": 0,
+    "frames": 121,
+    "size": 9220,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/peripheral_sram/peripheral_sram-dedup.hex",
+    "column_headers": 0,
+    "frames": 154,
+    "size": 11728,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/custom_instruction/custom_instruction-dedup.hex",
+    "column_headers": 0,
+    "frames": 188,
+    "size": 14312,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/custom_instruction_and_peripheral/custom_instruction_and_peripheral-dedup.hex",
+    "column_headers": 0,
+    "frames": 192,
+    "size": 14616,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/trigger_irq/trigger_irq-dedup.hex",
+    "column_headers": 0,
+    "frames": 37,
+    "size": 2836,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/trigger_slot0/trigger_slot0-dedup.hex",
+    "column_headers": 0,
+    "frames": 32,
+    "size": 2456,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/trigger_slot1/trigger_slot1-dedup.hex",
+    "column_headers": 0,
+    "frames": 33,
+    "size": 2532,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/serv/serv-dedup.hex",
+    "column_headers": 0,
+    "frames": 197,
+    "size": 14996,
+    "full_size": 18264
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/fazyrv/fazyrv-dedup.hex",
+    "column_headers": 0,
+    "frames": 203,
+    "size": 15452,
+    "full_size": 18264
+  },
+  {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/Slot1_2-Combine.hex",
     "column_headers": 9,
     "frames": 9,
-    "size": 736
+    "size": 736,
+    "full_size": 3092
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/Slot1_2-Function.hex",
     "column_headers": 40,
     "frames": 40,
-    "size": 3216
+    "size": 3216,
+    "full_size": 3216
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/Slot1_2-Interleave.hex",
     "column_headers": 9,
     "frames": 9,
-    "size": 736
+    "size": 736,
+    "full_size": 3092
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/Static-Static.hex",
     "column_headers": 0,
     "frames": 66,
-    "size": 5032
+    "size": 5032,
+    "full_size": 18256
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot1-DirectOut.bit",
     "column_headers": 0,
     "frames": 59,
-    "size": 4500
+    "size": 4500,
+    "full_size": 4576
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot1-Graycode.bit",
     "column_headers": 0,
     "frames": 60,
-    "size": 4576
+    "size": 4576,
+    "full_size": 4576
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot2-LeftShift.bit",
     "column_headers": 0,
     "frames": 60,
-    "size": 4576
+    "size": 4576,
+    "full_size": 4576
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot2-RightShift.bit",
     "column_headers": 0,
     "frames": 60,
-    "size": 4576
+    "size": 4576,
+    "full_size": 4576
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot3-Crossover.bit",
     "column_headers": 32,
     "frames": 32,
-    "size": 2576
+    "size": 2576,
+    "full_size": 4704
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Slot3-StraightThrough.bit",
     "column_headers": 32,
     "frames": 32,
-    "size": 2576
+    "size": 2576,
+    "full_size": 4704
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Static-Full.bit",
     "column_headers": 0,
     "frames": 240,
-    "size": 18264
+    "size": 18264,
+    "full_size": 18264
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr/.board/bitstreams/Static-Static.bit",
     "column_headers": 0,
     "frames": 47,
-    "size": 3588
+    "size": 3588,
+    "full_size": 13696
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/Slot1_2-Combine.bit",
     "column_headers": 30,
     "frames": 30,
-    "size": 2416
+    "size": 2416,
+    "full_size": 3176
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/Slot1_2-Function.bit",
     "column_headers": 39,
     "frames": 39,
-    "size": 3136
+    "size": 3136,
+    "full_size": 3212
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/Slot1_2-Interleave.bit",
     "column_headers": 29,
     "frames": 29,
-    "size": 2336
+    "size": 2336,
+    "full_size": 3172
   },
   {
     "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/Static-Static.bit",
     "column_headers": 0,
     "frames": 99,
-    "size": 7540
+    "size": 7540,
+    "full_size": 18256
+  },
+  {
+    "name": "src/greyhound_v2_coprocessor/ip/fabric/user_designs/partial/custom_instr_2slot/.board/bitstreams/Static-Full.bit",
+    "column_headers": 0,
+    "frames": 240,
+    "size": 18256,
+    "full_size": 18256
   }
 ]

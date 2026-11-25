@@ -4,43 +4,106 @@
       "test": "FMD_QNC_greyhound_ihp_tb.test_hello_world",
       "status": "PASS",
       "sim_time_ns": 4673880.0,
-      "real_time_s": 411.09,
-      "ratio_ns_per_s": 11369.46,
+      "real_time_s": 399.83,
+      "ratio_ns_per_s": 11689.79,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_ones",
+      "status": "PASS",
+      "sim_time_ns": 16438780.0,
+      "real_time_s": 560.75,
+      "ratio_ns_per_s": 29315.54,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_zeros",
+      "status": "PASS",
+      "sim_time_ns": 6033640.0,
+      "real_time_s": 217.0,
+      "ratio_ns_per_s": 27804.93,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_jtag_cpu",
+      "status": "PASS",
+      "sim_time_ns": 11183780.0,
+      "real_time_s": 668.79,
+      "ratio_ns_per_s": 16722.41,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_tb.test_jtag_upload",
+      "status": "PASS",
+      "sim_time_ns": 34773400.0,
+      "real_time_s": 1169.46,
+      "ratio_ns_per_s": 29734.62,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag",
+      "status": "PASS",
+      "sim_time_ns": 19752700.0,
+      "real_time_s": 2286.71,
+      "ratio_ns_per_s": 8638.02,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_2slots_jtag",
+      "status": "PASS",
+      "sim_time_ns": 29992500.0,
+      "real_time_s": 4039.23,
+      "ratio_ns_per_s": 7425.31,
       "return_status": "SUCCESS",
       "return_value": 0
     },
     {
       "test": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots",
       "status": "PASS",
-      "sim_time_ns": 3590700.0,
-      "real_time_s": 139.8,
-      "ratio_ns_per_s": 25683.71,
+      "sim_time_ns": 3527340.0,
+      "real_time_s": 181.26,
+      "ratio_ns_per_s": 19460.36,
+      "return_status": "SUCCESS",
+      "return_value": 0
+    },
+    {
+      "test": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_cpu",
+      "status": "PASS",
+      "sim_time_ns": 56748780.0,
+      "real_time_s": 30884.67,
+      "ratio_ns_per_s": 1837.44,
       "return_status": "SUCCESS",
       "return_value": 0
     },
     {
       "test": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image",
-      "status": "FAIL",
-      "sim_time_ns": 53374023.3,
-      "real_time_s": 259166.68,
-      "ratio_ns_per_s": 205.94,
-      "return_status": "TIMEOUT",
-      "return_value": 2
+      "status": "PASS",
+      "sim_time_ns": 63447380.0,
+      "real_time_s": 107739.17,
+      "ratio_ns_per_s": 588.9,
+      "return_status": "SUCCESS",
+      "return_value": 0
     }
   ],
   "summary": {
-    "tests": 3,
-    "pass": 2,
-    "fail": 1,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
     "skip": 0,
-    "success": 2,
-    "timeout": 1,
+    "success": 10,
+    "timeout": 0,
     "hungup": 0,
     "killed": 0,
     "not_found": 0,
     "unknown": 0,
-    "sim_time_ns": 61638603.3,
-    "real_time_s": 259717.57,
-    "ratio_ns_per_s": 237.33
+    "sim_time_ns": 246572180.0,
+    "real_time_s": 148146.87,
+    "ratio_ns_per_s": 1664.38
   }
 }

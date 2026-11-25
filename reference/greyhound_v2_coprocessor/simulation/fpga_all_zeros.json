@@ -1,0 +1,19 @@
+[
+  {
+    "name": "FMD_QNC_greyhound_ihp_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_config_busy",
+    "values": [
+      [
+        0,
+        "0"
+      ],
+      [
+        8960000,
+        "1"
+      ],
+      [
+        6033440000,
+        "0"
+      ]
+    ]
+  }
+]
