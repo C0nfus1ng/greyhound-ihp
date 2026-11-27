@@ -23,7 +23,8 @@ def verify(file_paths: list[str], integrity_only: bool):
 
     sim_results = {"results/greyhound_v1/simulation/results.json": [{"name": "greyhound_ihp_top_tb.test_fpga_blinky"}, {"name": "greyhound_ihp_top_tb.test_partial_2slots"}, {"name": "greyhound_ihp_top_tb.test_partial"}],
                    "results/greyhound_v2_base/simulation/results.json": [{"name": "FMD_QNC_greyhound_ihp_tb.test_hello_world"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_blinky"}],
-                   "results/greyhound_v2_coprocessor/simulation/results.json": [{"name": "FMD_QNC_greyhound_ihp_tb.test_hello_world"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"}]}
+                   "results/greyhound_v2_coprocessor/simulation/results.json": [{"name": "FMD_QNC_greyhound_ihp_tb.test_hello_world"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_ones"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_zeros"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_jtag_cpu"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_jtag_upload"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_2slots_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_cpu"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"}],
+                   "results/greyhound_v2_coprocessor/simulation/results_GL.json": [{"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"}]}
 
     sim_results_extracted = []
 
@@ -85,13 +86,13 @@ def verify(file_paths: list[str], integrity_only: bool):
                                     wave_check()
                                     info_check()
 
-                            if sim_test["name"] in ["FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"]:
+                            if sim_test["name"] in ["FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"] and "GL" not in sim_log:
                                 sim_check("results/greyhound_v2_coprocessor/simulation/trigger_slots.json", "reference/greyhound_v2_coprocessor/simulation/trigger_slots.json", 
                                           "results/greyhound_v2_coprocessor/simulation/bitstream_info.json", "reference/greyhound_v2_coprocessor/simulation/bitstream_info.json",
                                           "FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o", False)
                                 sim_results_extracted += ["results/greyhound_v2_coprocessor/simulation/trigger_slots.json", "results/greyhound_v2_coprocessor/simulation/bitstream_info.json"]
 
-                            elif sim_test["name"] in ["FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"]:
+                            elif sim_test["name"] in ["FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"] and "GL" not in sim_log:
                                 sim_check("results/greyhound_v2_coprocessor/simulation/flash_image.json", "reference/greyhound_v2_coprocessor/simulation/flash_image.json", 
                                           "results/greyhound_v2_coprocessor/simulation/bitstream_info.json", "reference/greyhound_v2_coprocessor/simulation/bitstream_info.json",
                                           "FMD_QNC_greyhound_ihp_partial_tb.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fabric_spi_controller.busy_o", True)
