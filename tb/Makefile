@@ -11,7 +11,7 @@ ALL_TESTS += FMD_QNC_greyhound_ihp_partial_tb=partial_extension_cpu,partial_exte
 ALL_TESTS += FMD_QNC_greyhound_ihp_tb=hello_world,fpga_all_ones,fpga_all_zeros,cpu_trigger_fpga,custom_instruction,fpga_peripheral,fpga_peripheral_sram,fpga_irq,fpga_blinky,jtag_bsr_none:jtag_enable:jtag_sample:jtag_extest:jtag_intest:jtag_isc,jtag_cpu
 ALL_TESTS += FMD_QNC_greyhound_ihp_dbg_tb=bitstream_upload
 
-GL = 0 # Gate level sim
+GL ?= 0 # Gate level sim
 
 # Test everything specified by ALL_TESTS. Start up to MAX_JOBS runs at the same time. Start them apart by 30s to avoid memory crunch while compiling. Run until everything is done. Then write the results in the results folder.
 test-all:
@@ -76,7 +76,12 @@ test-all:
 	done; \
 	echo "All tests finished running. Took $$(($$(date +%s) - start_time))s."
 
-	@$(MAKE) result -e SIM_RESULTS_FOLDER=results_$$(date +"%d-%m-%Y_%H-%M-%S")
+	@if [ $(GL) = 0 ]; then \
+		$(MAKE) result -e SIM_RESULTS_FOLDER=results_$$(date +"%d-%m-%Y_%H-%M-%S"); \
+	else \
+		$(MAKE) result -e SIM_RESULTS_FOLDER=results_GL_$$(date +"%d-%m-%Y_%H-%M-%S"); \
+	fi
+
 .phony: test-all
 
 # Do a single test

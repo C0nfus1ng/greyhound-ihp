@@ -138,6 +138,16 @@ jtag_bsr_all = {
     'bsr_length': 309,
 }
 
+jtag_upload = {
+    'flash0_slot0': '',
+    'flash0_slot1': '',
+    'flash1_slot0': '',
+    'flash1_slot1': '',
+    'connect_flash1': False,
+    'dump_waveforms': True,
+    'bsr_length': 1,
+}
+
 jtag_cpu = {
     'flash0_slot0': '../../../firmware/write_fpga/write_fpga.hex',
     'flash0_slot1': '',
@@ -296,7 +306,7 @@ async def test_fpga_all_ones(dut):
 
     spi_config = SpiConfig(
         word_width = 8,
-        sclk_freq  = 10e6,
+        sclk_freq  = 25e6,
         cpol       = False,
         cpha       = True,
         msb_first  = True,
@@ -1090,6 +1100,73 @@ async def test_jtag_isc(dut):
     assert(jtag.ret_val == ret_val_in)
 
     await ClockCycles(dut.io_clock_PAD, 10)
+
+@cocotb.test(skip=enabled!=jtag_upload)
+async def test_jtag_upload(dut):
+    """ISC (IEEE1532) device programming, with all_ones"""
+    jtag = await setup_for_jtag(dut, 0)
+    gl   = int(os.getenv("GL", 0))
+
+    # Test USERCODE
+    await jtag.read("USERCODE", device=1)
+    assert(jtag.ret_val == 0x0)
+
+    # Program device over jtag
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.tap_isc_state_q.value == 0x0) # ISC Unprogrammed
+    
+    await jtag.write("ISC_ENABLE", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_enabled_q.value == 0b1) # ISC Accessed
+    
+    await write_bitstream_jtag('../../../ip/fabric/user_designs/all_ones/all_ones.bit', jtag)
+    
+    # Finished programming
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_enabled_q.value == 0b1) # ISC Accessed
+    
+    await jtag.write("ISC_DISABLE", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_disable_completing_q.value == 0x1) # ISC Complete
+    
+    await jtag.write("ISC_ENABLE", 0x1, device=1)
+    # Should be back in accessed state
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_enabled_q.value == 0b1) # ISC Accessed
+    
+    # Test NOOP
+    await jtag.write("ISC_NOOP", 0x1, device=1)
+    await jtag.write("ISC_NOOP", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_enabled_q.value == 0b1) # ISC Accessed
+    
+    # Test Operational
+    await jtag.write("ISC_DISABLE", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_disable_completing_q.value == 0x1) # ISC Complete
+    
+    await jtag.write("ISC_DISABLE", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_disable_completing_q.value == 0x1) # ISC Complete
+    
+    await jtag.write("ISC_DISABLE", 0x1, device=1)
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.isc_disable_completing_q.value == 0x1) # ISC Complete
+    
+    await jtag.write("BYPASS", 0x1, device=1)
+
+    # Should be in operational state
+    if not gl:
+        assert(dut.FMD_QNC_greyhound_ihp.i_greyhound_ihp.fpga_dm.i_dm_jtag_tap.tap_isc_state_q.value == 0x2) # ISC Operational
+
+    # Check program
+    assert(dut.io_config_busy_PAD.value == 0)
+
+    assert(dut.io_gpio_PAD.value == 0xFFFFFFFF)
+
+    # Test USERCODE
+    await jtag.read("USERCODE", device=1)
+    assert(jtag.ret_val == 0x1)
 
 @cocotb.test(skip=enabled!=jtag_cpu)
 async def test_jtag_cpu(dut):

@@ -70,7 +70,7 @@ trigger_slots = {
     'dump_waveforms': True,
 }
 
-enabled = flash_image
+enabled = trigger_slots
 
 async def start_clock(clock, freq=50):
     """ Start the clock @ freq MHz """
@@ -216,7 +216,7 @@ async def test_partial_extension_cpu(dut):
 
     await FallingEdge(dut.io_config_busy_PAD)
     assert(uart_sink.read_nowait(-1) == b'IO reg cafecafe\n')
-    await ClockCycles(dut.io_clock_PAD, int(50000*2.25)) # 2.25ms
+    await ClockCycles(dut.io_clock_PAD, int(50000*2.21)) # 2.21ms
     cocotb.log.info(f"ASSERT {dut.io_gpio_PAD.value.to_unsigned():x} == 0x1F581F59")
     assert(dut.io_gpio_PAD.value == 0x1F58_1F59)
 
