@@ -29,13 +29,7 @@ patches/                            Folder containing source code patches
   greyhound_v1_makefile.patch       Update Makefile with a set seed
   greyhound_v1_tiles.patch          eFPGA tile patches for rebuilding
 reference/                          Reference files for verification
-  
-  TODO Add TABLES
-
-  table3.tex                        Paper LaTeX Table 3
-  table4.tex                        Paper LaTeX Table 4
-  text_values.tex                   Paper values as used in the paper text
-
+  *                                 LaTeX Paper Table sources
   greyhound_v1/                     Greyhound v1 result/verification files
     bitstreams/                     Pre compiled known good bitstreams
     partitioning/                   Partitioning layout used in the tests, view with scripts/show_partitioning.sh
@@ -57,22 +51,6 @@ scripts/                            Scripts for setup/simulation/synthesis comma
   show_partitioning.sh              Show partitioning set used
   verify_results.py                 Verify results against reference
 ```
-
-TODO redo to fit now
-## Paper-to-artifact map
-| Paper item | Bundled data | Produced by |
-|---|---|---|
-| Hardware bistreams | `reference/greyhound_v1/bitstreams` | `scripts/build_sources.sh --rebuild` |
-| Yosys synthesis values | `reference/greyhound_v2_base/synthesis/yosys_stat.json`,  `reference/greyhound_v2_coprocessor/synthesis/yosys_stat.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Final synthesis values | `reference/greyhound_v2_base/synthesis/metrics.json`, `reference/greyhound_v2_coprocessor/synthesis/metrics.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Software substitution and DPRR simulation | `reference/greyhound_v2_coprocessor/simulation/flash_image.json`, `reference/greyhound_v2_coprocessor/simulation/results.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Relocation overhead | `reference/greyhound_v2_coprocessor/simulation/flash_image.json`, `reference/greyhound_v2_coprocessor/simulation/trigger_slots.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Relocation bitstream break-even point | `reference/greyhound_v2_coprocessor/simulation/bitstream_info.json`, | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Table 1 | `reference/greyhound_v1/partitioning/*` | User pre-configured |
-| Table 2 | `reference/greyhound_v2_coprocessor/partitioning/*`  |  User pre-configured |
-| Table 3 | `reference/greyhound_v2_coprocessor/simulation/bitstream_info.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-| Table 4 | `reference/greyhound_v2_coprocessor/simulation/flash_image.json` | `scripts/build_sources.sh --extract-only`, `scripts/build_sources.sh --verify` |
-
 
 ## Source Scripts
 The source scripts are used to setup the toolchain, source files and verify the results. A quick setup for Ubuntu is shown below. The script also provides a `--rebuild` flag to rebuild the used bitstreams. The rebuild achieves even with set seeds for nextpnr not the same routing for each run. Thus the verification uses the included bitstreams to achieve determinism. When using the simulation and verification with the rebuild resources the extracted values may change and the verification may fail. A strong indicator for correct functionality using only the included verification is the completion of the simulation as a `PASS`.
