@@ -163,6 +163,7 @@ extract_results() {
       local flash_image_file="${src_dir[i]}/ip/fabric/user_designs/partial/flash_image.hex";
       local gl_verilog_file="${src_dir[i]}/final/nl/FMD_QNC_greyhound_ihp.nl.v";
       local bitstream_file_paths="";
+      local all_ones_bit_file="${src_dir[i]}/ip/fabric/user_designs/all_ones/all_ones.bit"
       
       for orig_bit in $GREYHOUND_V2_COPROCESSOR_ORIGINAL_BITSTREAM; do
         local orig_bit_file="${src_dir[i]}/ip/fabric/user_designs/${orig_bit}/${orig_bit}-dedup.hex";
@@ -207,6 +208,12 @@ extract_results() {
       if [[ -f "$flash_image_file" ]]; then
         mkdir -p "${dest_dir[i]}/bitstreams/flash_image/board";
         cp "$flash_image_file" "${dest_dir[i]}/bitstreams/flash_image/board/flash_image.hex";
+      fi
+
+
+      if [[ -f "$all_ones_bit_file" ]]; then
+        mkdir -p "${dest_dir[i]}/bitstreams/all_ones";
+        cp "$all_ones_bit_file" "${dest_dir[i]}/bitstreams/all_ones/all_ones.bit";
       fi
 
       mkdir -p "${dest_dir[i]}/synthesis";
@@ -330,6 +337,8 @@ copy_input () {
         cp "${src_dir[i]}/bitstreams/standalone/board/bitstreams/${partition}.hex" "${dest_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams_hex/${partition}.hex";
       done
 
+      mkdir -p "${dest_dir[i]}/ip/fabric/user_designs/all_ones";
+      cp "${src_dir[i]}/bitstreams/all_ones/all_ones.bit" "${dest_dir[i]}/ip/fabric/user_designs/all_ones/all_ones.bit";
       mkdir -p "${dest_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams";
       cp "${src_dir[i]}/bitstreams/standalone/board/bitstreams/Static-Full.bit" "${dest_dir[i]}/ip/fabric/user_designs/partial/standalone/.board/bitstreams/Static-Full.bit";
       mkdir -p "${dest_dir[i]}/ip/fabric/user_designs/partial";

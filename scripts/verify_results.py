@@ -100,9 +100,9 @@ def verify(file_paths: list[str], integrity_only: bool):
 
                         elif sim_test["done"] and not sim_test["result"]:
                             log(Tag.FAIL, f"Failed simulation: {sim_log} --- {sim_test["name"]}")
-                        elif not sim_test["done"] and sim_test["name"] in ["greyhound_ihp_top_tb.test_partial", "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"]:
+                        elif not sim_test["done"] and sim_test["name"] in ["greyhound_ihp_top_tb.test_partial", "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image", "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_cpu"]:
                             log(Tag.WARN, f"Simulation not done (Only ran --sim?): {sim_log} --- {sim_test["name"]}")
-                            sim_results_extracted += ["results/greyhound_v2_coprocessor/simulation/bitstream_info.json", "results/greyhound_v2_coprocessor/simulation/flash_image.json"]
+                            sim_results_extracted += ["results/greyhound_v2_coprocessor/simulation/bitstream_info.json", "results/greyhound_v2_coprocessor/simulation/flash_image.json", "results/greyhound_v2_coprocessor/simulation/partial_extension_cpu.json"]
                         else:
                             log(Tag.WARN, f"Missing simulation: {sim_log} --- {sim_test["name"]}")
 
