@@ -24,7 +24,7 @@ def verify(file_paths: list[str], integrity_only: bool):
     sim_results = {"results/greyhound_v1/simulation/results.json": [{"name": "greyhound_ihp_top_tb.test_fpga_blinky"}, {"name": "greyhound_ihp_top_tb.test_partial_2slots"}, {"name": "greyhound_ihp_top_tb.test_partial"}],
                    "results/greyhound_v2_base/simulation/results.json": [{"name": "FMD_QNC_greyhound_ihp_tb.test_hello_world"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_blinky"}],
                    "results/greyhound_v2_coprocessor/simulation/results.json": [{"name": "FMD_QNC_greyhound_ihp_tb.test_hello_world"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_ones"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_fpga_all_zeros"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_jtag_cpu"}, {"name": "FMD_QNC_greyhound_ihp_tb.test_jtag_upload"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_2slots_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_cpu"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"}],
-                   "results/greyhound_v2_coprocessor/simulation/results_GL.json": [{"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_flash_image"}]}
+                   "results/greyhound_v2_coprocessor/simulation/results_GL.json": [{"name": "FMD_QNC_greyhound_ihp_partial_tb.test_partial_extension_jtag"}, {"name": "FMD_QNC_greyhound_ihp_partial_tb.test_trigger_slots"}]}
 
     sim_results_extracted = []
 
